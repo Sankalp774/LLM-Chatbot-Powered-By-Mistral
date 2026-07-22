@@ -1,92 +1,74 @@
-#LLM-Chatbot-Powered-By-Mistral
+# LLM Chat App (Hugging Face Inference API)
 
-A basic LLM-101 Project.
+Beginner **full-stack LLM chat** demo:
 
-🤖 LLM Chat Application
-A modern, responsive web-based AI chat application built with HTML/CSS/JavaScript frontend and Python Flask backend, powered by HuggingFace AI models.
+- Frontend: HTML / CSS / JS  
+- Backend: Flask + CORS  
+- Model: Hugging Face Inference API (default `microsoft/DialoGPT-medium`)
 
+> Repo name mentions “Mistral” historically; the **default wired model is DialoGPT**.  
+> Swap the model id in `backend/app.py` to try other HF conversational models.
 
-✨ Features
+## Security fix
 
-🎨 Modern UI/UX - Beautiful gradient design with smooth animations
-🤖 AI-Powered Chat - Integration with HuggingFace AI models
-📱 Responsive Design - Works perfectly on desktop and mobile
-⚡ Real-time Chat - Instant responses with typing indicators
-🔧 Easy Setup - Simple installation and configuration
-🛡️ Error Handling - Robust error handling with fallback responses
-🎯 CORS Enabled - Proper frontend-backend communication
+API tokens are **never** hardcoded. Set:
 
-🚀 Quick Start
-Prerequisites
+```bash
+export HF_TOKEN=hf_...
+```
 
-Python 3.8 or higher
-VS Code (recommended)
-HuggingFace account (free)
+or copy `.env.example` → `.env` and load it in your shell.  
+If you ever committed a real token, **revoke it immediately** on Hugging Face.
 
-🛠️ Technical Stack
-Frontend
+## Features
 
-HTML5 - Semantic markup structure
-CSS3 - Modern styling with animations and gradients
-JavaScript (ES6+) - Interactive functionality and API communication
-Fetch API - HTTP requests to backend
+- Simple chat UI with typing indicator  
+- `POST /api/chat` JSON API  
+- Health page at `/`  
+- Fallback messages when the HF API is cold or errors  
 
-Backend
+## Layout
 
-Python 3.8+ - Server-side programming
-Flask 3.0.0 - Web framework
-Flask-CORS - Cross-origin resource sharing
-Requests - HTTP library for API calls
-HuggingFace API - AI model integration
+```text
+frontend/index.html
+backend/app.py
+backend/requirements.txt
+.env.example
+```
 
-🔧 API Endpoints
-MethodEndpointDescriptionGET/Backend status and health checkPOST/api/chatSend message and get AI response
+## Setup
 
-🔍 Features in Detail
-Frontend Features
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export HF_TOKEN=your_token_here
+python app.py
+```
 
-Animated UI Elements - Smooth transitions and hover effects
-Typing Indicators - Shows when AI is processing
-Message History - Scrollable chat history
-Responsive Design - Mobile-friendly interface
-Error Handling - User-friendly error messages
+Open `frontend/index.html` in a browser (or serve it statically).  
+Backend defaults to `http://localhost:5000`.
 
-Backend Features
+## API
 
-AI Integration - Multiple HuggingFace model support
-Error Recovery - Fallback responses when API fails
-Request Validation - Input sanitization and validation
-Logging - Detailed console logging for debugging
-CORS Support - Proper cross-origin handling
+| Method | Path | Body | Response |
+|--------|------|------|----------|
+| GET | `/` | — | Status HTML |
+| POST | `/api/chat` | `{"message":"..."}` | `{"response":"...","status":"success"}` |
 
-🔄 API Models
-The application supports multiple AI models:
+## What I learned
 
-microsoft/DialoGPT-medium (Default) - Conversational AI
-gpt2 - Fallback model
-Custom models - Easy to add new HuggingFace models
+- Separating frontend from a Python API  
+- Calling hosted LLM inference APIs  
+- Basic CORS, validation, and error handling  
 
-To change models, modify the api_url in call_huggingface_api() function.
-📈 Performance
+## Limitations
 
-Response Time: ~2-5 seconds (depending on model)
-Concurrent Users: Up to 10 (Flask development server)
-Message Length: Up to 500 characters
-Browser Support: All modern browsers
+- Tutorial-level product (not production multi-user chat)  
+- DialoGPT quality is limited vs modern chat models  
+- No conversation memory store / auth / rate limiting  
 
-🔒 Security Considerations
+## License
 
-API tokens are stored server-side only
-Input validation and sanitization
-CORS properly configured
-No sensitive data stored in frontend
-Rate limiting can be added for production
-
-📄 License
-This project is licensed under the MIT License - see the LICENSE file for details.
-🙏 Acknowledgments
-
-HuggingFace for providing free AI model APIs
-Flask for the excellent web framework
-Microsoft DialoGPT for the conversational AI model
-
+MIT (see `LICENSE`).

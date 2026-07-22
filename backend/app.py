@@ -1,13 +1,17 @@
-from flask import Flask, request, jsonify
-from flask_cors import CORS
-import requests
+import os
 import time
+
+import requests
+from flask import Flask, jsonify, request
+from flask_cors import CORS
 
 app = Flask(__name__)
 CORS(app)
 
-# REPLACE THIS WITH YOUR REAL HUGGINGFACE TOKEN
-HUGGINGFACE_API_TOKEN = "REDACTED"  
+# Never hardcode tokens. Export HF_TOKEN or put it in a local .env (gitignored).
+HUGGINGFACE_API_TOKEN = (
+    os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_API_TOKEN") or ""
+)
 
 def call_huggingface_api(message):
     """Simple API call to HuggingFace"""
