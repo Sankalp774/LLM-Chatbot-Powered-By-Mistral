@@ -1,7 +1,7 @@
 # LLM Chat API — Session Memory + Provider-Agnostic Backend
 
-> **Academic stage:** **3rd / 4th year** GenAI · **Created:** September 2025  
-> **Learning focus:** LLM APIs · chat completions · **conversation memory** · system prompts · Flask REST · CORS · secrets via env · latency metrics · front-end/back-end split
+> **Created:** (2025-09-07)  
+> **Latest update:** (2026-07-22) — Session memory chat API + provider-agnostic LLM + env secrets (no hardcoded tokens)
 
 ## About
 
