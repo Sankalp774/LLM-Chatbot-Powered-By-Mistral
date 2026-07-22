@@ -1,81 +1,39 @@
 # LLM Chat API — Session Memory + Provider-Agnostic Backend
 
-Full-stack **LLM application** pattern used in Applied AI roles:
+> **Academic stage:** **3rd / 4th year** GenAI · **Created:** September 2025  
+> **Learning focus:** LLM APIs · chat completions · **conversation memory** · system prompts · Flask REST · CORS · secrets via env · latency metrics · front-end/back-end split
 
-- Flask API with **session memory**, system prompt, latency metrics  
-- **OpenAI-compatible** client (Groq / xAI / OpenAI / HF)  
-- Dark modern chat UI  
-- Health + metrics endpoints  
-- **No hardcoded secrets**
+## About
 
-```text
-Browser UI ──POST /api/chat──▶ Flask
-                                ├─ session store (deque history)
-                                ├─ system prompt
-                                └─ Chat Completions API (provider)
-```
+Full-stack chat app pattern used in Applied AI roles:
 
-## Features
+- Flask API with session memory  
+- OpenAI-compatible providers (Groq / xAI / OpenAI / HF)  
+- Modern chat UI  
+- No hardcoded secrets  
 
-| Feature | Detail |
-|---------|--------|
-| Multi-turn memory | Per `session_id`, capped history |
-| Provider swap | Change `LLM_BASE_URL` + `LLM_MODEL` |
-| Observability | `/metrics`, per-request `latency_ms` |
-| Safety basics | Message length limit, env-only keys |
-| Dev fallback | Works without key (echo-style) for UI testing |
+## What I learned
 
-## Setup
+| Topic | How this project taught it |
+|-------|----------------------------|
+| LLM product plumbing | Messages, system prompt, max tokens |
+| Multi-turn chat | Session store with capped history |
+| Provider abstraction | Swap `LLM_BASE_URL` + `LLM_MODEL` |
+| API design | `/api/chat`, `/health`, `/metrics` |
+| Security hygiene | Env-only API keys |
+| Full-stack | HTML/JS client + Python API |
+
+## Quickstart
 
 ```bash
-cd backend
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp ../.env.example ../.env
-# edit .env then:
-export $(grep -v '^#' ../.env | xargs)
-python app.py
-```
-
-Open `frontend/index.html` (or any static server).
-
-### Example: Groq
-
-```bash
-export LLM_API_KEY=gsk_...
+cd backend && pip install -r requirements.txt
+export LLM_API_KEY=...
 export LLM_BASE_URL=https://api.groq.com/openai/v1
 export LLM_MODEL=llama-3.1-8b-instant
+python app.py
+# open frontend/index.html
 ```
 
-### Example: xAI (SpaceXAI / Grok)
+## Author
 
-```bash
-export LLM_API_KEY=$XAI_API_KEY
-export LLM_BASE_URL=https://api.x.ai/v1
-export LLM_MODEL=grok-4.5
-```
-
-## API
-
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/` | Service info |
-| GET | `/health` | Liveness |
-| GET | `/metrics` | Counters |
-| POST | `/api/chat` | `{message, session_id?}` |
-| POST | `/api/reset` | Clear session |
-
-## What this shows interviewers
-
-- You can ship **LLM product plumbing**, not just a notebook `pipeline()`  
-- Session state, provider abstraction, metrics — real applied AI engineering  
-
-## Limitations
-
-- In-memory sessions (lost on restart; use Redis for prod)  
-- No auth / rate-limit middleware yet  
-- Streaming tokens not implemented (easy extension)  
-
-## License
-
-MIT — see `LICENSE`.
+Sankalp Sahu
