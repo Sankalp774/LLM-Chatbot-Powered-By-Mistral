@@ -1,74 +1,81 @@
-# LLM Chat App (Hugging Face Inference API)
+# LLM Chat API — Session Memory + Provider-Agnostic Backend
 
-Beginner **full-stack LLM chat** demo:
+Full-stack **LLM application** pattern used in Applied AI roles:
 
-- Frontend: HTML / CSS / JS  
-- Backend: Flask + CORS  
-- Model: Hugging Face Inference API (default `microsoft/DialoGPT-medium`)
+- Flask API with **session memory**, system prompt, latency metrics  
+- **OpenAI-compatible** client (Groq / xAI / OpenAI / HF)  
+- Dark modern chat UI  
+- Health + metrics endpoints  
+- **No hardcoded secrets**
 
-> Repo name mentions “Mistral” historically; the **default wired model is DialoGPT**.  
-> Swap the model id in `backend/app.py` to try other HF conversational models.
-
-## Security fix
-
-API tokens are **never** hardcoded. Set:
-
-```bash
-export HF_TOKEN=hf_...
+```text
+Browser UI ──POST /api/chat──▶ Flask
+                                ├─ session store (deque history)
+                                ├─ system prompt
+                                └─ Chat Completions API (provider)
 ```
-
-or copy `.env.example` → `.env` and load it in your shell.  
-If you ever committed a real token, **revoke it immediately** on Hugging Face.
 
 ## Features
 
-- Simple chat UI with typing indicator  
-- `POST /api/chat` JSON API  
-- Health page at `/`  
-- Fallback messages when the HF API is cold or errors  
-
-## Layout
-
-```text
-frontend/index.html
-backend/app.py
-backend/requirements.txt
-.env.example
-```
+| Feature | Detail |
+|---------|--------|
+| Multi-turn memory | Per `session_id`, capped history |
+| Provider swap | Change `LLM_BASE_URL` + `LLM_MODEL` |
+| Observability | `/metrics`, per-request `latency_ms` |
+| Safety basics | Message length limit, env-only keys |
+| Dev fallback | Works without key (echo-style) for UI testing |
 
 ## Setup
 
 ```bash
 cd backend
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-export HF_TOKEN=your_token_here
+cp ../.env.example ../.env
+# edit .env then:
+export $(grep -v '^#' ../.env | xargs)
 python app.py
 ```
 
-Open `frontend/index.html` in a browser (or serve it statically).  
-Backend defaults to `http://localhost:5000`.
+Open `frontend/index.html` (or any static server).
+
+### Example: Groq
+
+```bash
+export LLM_API_KEY=gsk_...
+export LLM_BASE_URL=https://api.groq.com/openai/v1
+export LLM_MODEL=llama-3.1-8b-instant
+```
+
+### Example: xAI (SpaceXAI / Grok)
+
+```bash
+export LLM_API_KEY=$XAI_API_KEY
+export LLM_BASE_URL=https://api.x.ai/v1
+export LLM_MODEL=grok-4.5
+```
 
 ## API
 
-| Method | Path | Body | Response |
-|--------|------|------|----------|
-| GET | `/` | — | Status HTML |
-| POST | `/api/chat` | `{"message":"..."}` | `{"response":"...","status":"success"}` |
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/` | Service info |
+| GET | `/health` | Liveness |
+| GET | `/metrics` | Counters |
+| POST | `/api/chat` | `{message, session_id?}` |
+| POST | `/api/reset` | Clear session |
 
-## What I learned
+## What this shows interviewers
 
-- Separating frontend from a Python API  
-- Calling hosted LLM inference APIs  
-- Basic CORS, validation, and error handling  
+- You can ship **LLM product plumbing**, not just a notebook `pipeline()`  
+- Session state, provider abstraction, metrics — real applied AI engineering  
 
 ## Limitations
 
-- Tutorial-level product (not production multi-user chat)  
-- DialoGPT quality is limited vs modern chat models  
-- No conversation memory store / auth / rate limiting  
+- In-memory sessions (lost on restart; use Redis for prod)  
+- No auth / rate-limit middleware yet  
+- Streaming tokens not implemented (easy extension)  
 
 ## License
 
-MIT (see `LICENSE`).
+MIT — see `LICENSE`.
