@@ -1,7 +1,5 @@
 # LLM Chat API — Session Memory + Provider-Agnostic Backend
 
-![LLM-Chatbot-Powered-By-Mistral project poster](docs/artwork/project-poster.png)
-
 > **Created:** (2025-09-07)  
 > **Latest update:** (2026-07-22) — Session memory chat API + provider-agnostic LLM + env secrets (no hardcoded tokens)
 
